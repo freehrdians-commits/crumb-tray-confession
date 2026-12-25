@@ -1,21 +1,17 @@
-# The Funniest One-Line Excuse Your Toaster Gave for Burning Your Breakfast
+# Crumb Tray Confession
 
 [![make.fun competition](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-toaster-43c50076.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-toaster-43c50076)
 [![rank](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-toaster-43c50076/freehrdians-commits/crumb-tray-confession/rank.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-toaster-43c50076)
 [![reward](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-toaster-43c50076/freehrdians-commits/crumb-tray-confession/reward.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-toaster-43c50076)
 
-A tiny program for the make.fun **The Funniest One-Line Excuse Your Toaster
-Gave for Burning Your Breakfast** bounty. `main.py` (Python standard library
-only) writes one line of at most 160 characters — the toaster's own excuse —
-to `entry.txt` in the output folder (`$MAKEFUN_OUTPUT_DIR`, or `/output` by
-default).
-
-## Run
+Entry for the make.fun bounty asking a toaster to explain, in one
+English line of at most 160 characters, why breakfast came out burnt.
+Running `main.py` drops that confession into `entry.txt` inside
+`$MAKEFUN_OUTPUT_DIR` (or `/output` when the variable is unset).
+Pure standard library; no network, no inputs.
 
 ```sh
 python3 main.py
 ```
 
-## License
-
-MIT — see [LICENSE](LICENSE).
+Licensed MIT; see [LICENSE](LICENSE).

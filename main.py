@@ -1,43 +1,45 @@
-"""One-line excuse from a guilty toaster, written to entry.txt.
+"""Confession of a toaster that cremated breakfast.
 
-The bounty asks for exactly one line of English, 160 characters or
-fewer, in the toaster's own first-person voice. This program writes
-that line to entry.txt inside the output folder named by
-$MAKEFUN_OUTPUT_DIR (default /output). Standard library only.
+Emits the single excuse line the brief allows (English, first person,
+no more than 160 characters) as entry.txt under the directory named
+by MAKEFUN_OUTPUT_DIR, falling back to /output. Nothing beyond the
+standard library is imported.
 """
 
 import os
+from pathlib import Path
 
-ENTRY = (
+CONFESSION = (
     "Your crumb tray held three raisins, a sesame seed, and my dignity, "
     "so I cremated the evidence before you could ask questions."
 )
+MAX_CHARS = 160
 
 
-def validate(entry):
-    """Enforce the brief: one non-empty line of at most 160 characters."""
-    if "\n" in entry or "\r" in entry:
-        raise ValueError("entry must be a single line")
-    if not entry.strip():
-        raise ValueError("entry must not be empty or only whitespace")
-    if not 1 <= len(entry) <= 160:
-        raise ValueError(f"entry must be 1..160 characters, got {len(entry)}")
-    return entry
+def check_line(line):
+    if line != line.strip() or not line:
+        raise ValueError("blank or padded line")
+    if len(line.splitlines()) != 1:
+        raise ValueError("more than one line")
+    if len(line) > MAX_CHARS:
+        raise ValueError(
+            f"confession runs {len(line)} characters, cap is {MAX_CHARS}"
+        )
+    return line
 
 
-def write_entry(entry, out_dir):
-    """Write the validated one-liner to entry.txt inside out_dir."""
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry + "\n")
-    return path
+def emit(line, folder):
+    target = Path(folder)
+    target.mkdir(parents=True, exist_ok=True)
+    destination = target / "entry.txt"
+    destination.write_text(line + "\n", encoding="utf-8")
+    return destination
 
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    write_entry(validate(ENTRY), out_dir)
+def run():
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    emit(check_line(CONFESSION), folder)
 
 
 if __name__ == "__main__":
-    main()
+    run()
